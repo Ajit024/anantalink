@@ -221,7 +221,7 @@ export default function Contact() {
 
                     {/* Send error */}
                     {sendError && (
-                      <div style={{ padding:'12px 16px', background:'#fef2f2', border:'1px solid #fecaca', borderRadius:8, fontSize:13, color:'#b91c1c', lineHeight:1.5 }}>
+                      <div style={{ padding:'12px 16px', background:'#fdf3f3', border:'1px solid #f8d0d0', borderRadius:8, fontSize:13, color:'#b5202c', lineHeight:1.5 }}>
                         {sendError}
                       </div>
                     )}
@@ -254,7 +254,7 @@ export default function Contact() {
         input::placeholder, textarea::placeholder { color: var(--text-muted); }
         input:focus, select:focus, textarea:focus {
           outline: none; border-color: var(--accent) !important;
-          box-shadow: 0 0 0 3px rgba(20,113,186,0.1);
+          box-shadow: 0 0 0 3px rgba(61,110,145,0.1);
         }
         @keyframes spin { to { transform: rotate(360deg); } }
       `}</style>
@@ -267,7 +267,7 @@ export default function Contact() {
 const inp = hasError => ({
   width:'100%', padding:'11px 13px',
   background:'var(--bg-base)',
-  border:`1px solid ${hasError ? '#c0392b' : 'var(--border-soft)'}`,
+  border:`1px solid ${hasError ? '#ca212f' : 'var(--border-soft)'}`,
   borderRadius:7, color:'var(--text-primary)',
   fontFamily:'var(--font-body)', fontSize:14,
   transition:'border-color 0.2s, box-shadow 0.2s',
@@ -278,7 +278,7 @@ function Spinner() {
     <span style={{
       width:15, height:15, borderRadius:'50%',
       border:'2px solid rgba(255,255,255,0.4)',
-      borderTopColor:'#fff', display:'inline-block',
+      borderTopColor:'#ffffff', display:'inline-block',
       animation:'spin 0.7s linear infinite',
       marginRight:6,
     }} />
@@ -294,7 +294,7 @@ function Field({ label, error, children }) {
     <div style={{ display:'flex', flexDirection:'column', gap:6 }}>
       <label style={{ fontSize:12, fontWeight:600, color:'var(--text-secondary)', letterSpacing:'0.04em' }}>{label}</label>
       {children}
-      {error && <span style={{ fontSize:11, color:'#c0392b' }}>{error}</span>}
+      {error && <span style={{ fontSize:11, color:'#ca212f' }}>{error}</span>}
     </div>
   )
 }

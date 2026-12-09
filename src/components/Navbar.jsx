@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router'
 
 const NAV_LINKS = [
-  { label: 'What We\'re Building', to: '/solutions' },
+  { label: 'Platform', to: '/solutions' },
   { label: 'SafeWard', to: '/safeward' },
   { label: 'Hospital in Motion', to: '/experience' },
   { label: 'Demo', to: '/demo' },
@@ -31,14 +31,14 @@ export default function Navbar() {
       right: 0,
       zIndex: 100,
       transition: 'all 0.3s ease',
-      background: scrolled ? 'rgba(248,248,236,0.95)' : 'var(--bg-base)',
+      background: scrolled ? 'rgba(237,247,247,0.95)' : 'var(--bg-base)',
       backdropFilter: scrolled ? 'blur(16px)' : 'none',
       borderBottom: scrolled ? '1px solid var(--border-soft)' : '1px solid transparent',
-      boxShadow: scrolled ? '0 1px 12px rgba(58,90,100,0.08)' : 'none',
+      boxShadow: scrolled ? '0 1px 12px rgba(49,79,109,0.08)' : 'none',
     }}>
       <div className="site-announcement">
         <span className="announcement-mark" aria-hidden="true">✦</span>
-        <span>We’re currently building something meaningful. Early access &amp; partnerships welcome —</span>
+        <span>Now onboarding pilot hospitals &amp; technology partners —</span>
         <Link to="/contact">get in touch</Link>
       </div>
       <div className="container" style={{ display:'flex', alignItems:'center', height: 70 }}>

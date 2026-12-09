@@ -16,7 +16,7 @@ const SOLUTIONS = [
 const COMPANY = [
   { label: 'About Us',  to: '/about' },
   { label: 'Hospital in Motion', to: '/experience' },
-  { label: 'Solutions', to: '/solutions' },
+  { label: 'Platform', to: '/solutions' },
   { label: 'Contact',   to: '/contact' },
 ]
 
@@ -24,7 +24,7 @@ export default function Footer() {
   return (
     <footer style={{
       background: 'var(--teal-dark)',
-      color: '#cdd6d0',
+      color: '#c6dddb',
       paddingTop: 64,
     }}>
       <div className="container">
@@ -47,7 +47,7 @@ export default function Footer() {
                 }}
               />
             </Link>
-            <p style={{ color:'#aababa', fontSize:14, lineHeight:1.7, maxWidth:240 }}>
+            <p style={{ color:'#9fc0c5', fontSize:14, lineHeight:1.7, maxWidth:240 }}>
               Innovating Care with Connected Solutions — a modular IoMT platform for smart hospitals.
             </p>
             <div style={{ display:'flex', gap:10, marginTop:22 }}>
@@ -58,14 +58,14 @@ export default function Footer() {
               ].map(({ label, Icon, href }) => (
                 <a key={label} aria-label={label} href={href} target="_blank" rel="noreferrer" style={{
                   width:34, height:34,
-                  border:'1px solid rgba(205,214,208,0.25)',
+                  border:'1px solid rgba(198,221,219,0.25)',
                   borderRadius:7,
                   display:'flex', alignItems:'center', justifyContent:'center',
-                  color:'#aababa', fontSize:10, fontWeight:700,
+                  color:'#9fc0c5', fontSize:10, fontWeight:700,
                   transition:'all 0.2s',
                 }}
-                onMouseEnter={e=>{e.currentTarget.style.borderColor='#cdd6d0';e.currentTarget.style.color='#f8f8ec'}}
-                onMouseLeave={e=>{e.currentTarget.style.borderColor='rgba(205,214,208,0.25)';e.currentTarget.style.color='#aababa'}}
+                onMouseEnter={e=>{e.currentTarget.style.borderColor='#c6dddb';e.currentTarget.style.color='#edf7f7'}}
+                onMouseLeave={e=>{e.currentTarget.style.borderColor='rgba(198,221,219,0.25)';e.currentTarget.style.color='#9fc0c5'}}
                 ><Icon size={16}/></a>
               ))}
             </div>
@@ -73,15 +73,15 @@ export default function Footer() {
 
           {/* Solutions */}
           <div>
-            <h4 style={{ fontFamily:'var(--font-body)', fontSize:11, fontWeight:700, color:'#cdd6d0', marginBottom:18, letterSpacing:'0.12em', textTransform:'uppercase' }}>
+            <h4 style={{ fontFamily:'var(--font-body)', fontSize:11, fontWeight:700, color:'#c6dddb', marginBottom:18, letterSpacing:'0.12em', textTransform:'uppercase' }}>
               Solutions
             </h4>
             <ul style={{ listStyle:'none', display:'flex', flexDirection:'column', gap:10 }}>
               {SOLUTIONS.map(s => (
                 <li key={s}>
-                  <Link to={s.startsWith('SafeWard') ? '/safeward' : '/solutions'} style={{ color:'#aababa', fontSize:14, transition:'color 0.18s' }}
-                    onMouseEnter={e=>e.currentTarget.style.color='#f8f8ec'}
-                    onMouseLeave={e=>e.currentTarget.style.color='#aababa'}
+                  <Link to={s.startsWith('SafeWard') ? '/safeward' : '/solutions'} style={{ color:'#9fc0c5', fontSize:14, transition:'color 0.18s' }}
+                    onMouseEnter={e=>e.currentTarget.style.color='#edf7f7'}
+                    onMouseLeave={e=>e.currentTarget.style.color='#9fc0c5'}
                   >{s}</Link>
                 </li>
               ))}
@@ -90,15 +90,15 @@ export default function Footer() {
 
           {/* Company */}
           <div>
-            <h4 style={{ fontFamily:'var(--font-body)', fontSize:11, fontWeight:700, color:'#cdd6d0', marginBottom:18, letterSpacing:'0.12em', textTransform:'uppercase' }}>
+            <h4 style={{ fontFamily:'var(--font-body)', fontSize:11, fontWeight:700, color:'#c6dddb', marginBottom:18, letterSpacing:'0.12em', textTransform:'uppercase' }}>
               Company
             </h4>
             <ul style={{ listStyle:'none', display:'flex', flexDirection:'column', gap:10 }}>
               {COMPANY.map(({ label, to }) => (
                 <li key={label}>
-                  <Link to={to} style={{ color:'#aababa', fontSize:14, transition:'color 0.18s' }}
-                    onMouseEnter={e=>e.currentTarget.style.color='#f8f8ec'}
-                    onMouseLeave={e=>e.currentTarget.style.color='#aababa'}
+                  <Link to={to} style={{ color:'#9fc0c5', fontSize:14, transition:'color 0.18s' }}
+                    onMouseEnter={e=>e.currentTarget.style.color='#edf7f7'}
+                    onMouseLeave={e=>e.currentTarget.style.color='#9fc0c5'}
                   >{label}</Link>
                 </li>
               ))}
@@ -107,7 +107,7 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h4 style={{ fontFamily:'var(--font-body)', fontSize:11, fontWeight:700, color:'#cdd6d0', marginBottom:18, letterSpacing:'0.12em', textTransform:'uppercase' }}>
+            <h4 style={{ fontFamily:'var(--font-body)', fontSize:11, fontWeight:700, color:'#c6dddb', marginBottom:18, letterSpacing:'0.12em', textTransform:'uppercase' }}>
               Get In Touch
             </h4>
             <div style={{ display:'flex', flexDirection:'column', gap:12 }}>
@@ -119,10 +119,10 @@ export default function Footer() {
             <div style={{ marginTop:22 }}>
               <span style={{
                 display:'inline-block', padding:'5px 13px',
-                background:'rgba(205,214,208,0.12)',
-                border:'1px solid rgba(205,214,208,0.2)',
+                background:'rgba(198,221,219,0.12)',
+                border:'1px solid rgba(198,221,219,0.2)',
                 borderRadius:100, fontSize:11, fontWeight:600,
-                color:'#cdd6d0', letterSpacing:'0.07em', textTransform:'uppercase',
+                color:'#c6dddb', letterSpacing:'0.07em', textTransform:'uppercase',
               }}>Compliance-First Design</span>
             </div>
           </div>
@@ -130,12 +130,12 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div style={{
-          borderTop:'1px solid rgba(205,214,208,0.15)',
+          borderTop:'1px solid rgba(198,221,219,0.15)',
           padding:'22px 0',
           display:'flex', justifyContent:'space-between', alignItems:'center',
           flexWrap:'wrap', gap:10,
         }}>
-          <p style={{ color:'#6a8a90', fontSize:12 }}>
+          <p style={{ color:'#5d879d', fontSize:12 }}>
             © {new Date().getFullYear()} AnantLink · All rights reserved.
           </p>
         </div>
@@ -145,7 +145,7 @@ export default function Footer() {
 }
 
 function FRow({ Icon, text, href }) {
-  const content = <><Icon size={15}/><span style={{ color:'#aababa', fontSize:14 }}>{text}</span></>
+  const content = <><Icon size={15}/><span style={{ color:'#9fc0c5', fontSize:14 }}>{text}</span></>
   return (
     href ? <a className="footer-contact-link" href={href}>{content}</a> : <div className="footer-contact-link">{content}</div>
   )

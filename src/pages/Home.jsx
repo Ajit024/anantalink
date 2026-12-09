@@ -1,12 +1,21 @@
 import { Link } from 'react-router'
-import { BarChart3, Building2, HeartPulse, Layers3, MapPin, Radio, ShieldAlert, Tablet, Thermometer } from 'lucide-react'
+import { BarChart3, Building2, Cpu, Gauge, HeartPulse, Layers3, MapPin, Network, Plug, Radio, Router, ShieldAlert, Smartphone, Tablet, Thermometer } from 'lucide-react'
 import EcosystemFlow from '../components/EcosystemFlow'
 
 const SOLUTIONS = [
   {
+    Icon: ShieldAlert,
+    tag: 'Patient Safety',
+    status: 'Available for pilot',
+    art: '/images/safeward-observations.svg',
+    artAlt: 'SafeWard ward dashboard preview showing observation status, an early warning score, and escalation activity',
+    title: 'SafeWard',
+    desc: 'Digitise ward observations, surface early warning scores, remind staff when checks are due, and support timely clinical escalation.',
+  },
+  {
     Icon: HeartPulse,
     tag: 'Clinical',
-    status: 'In active development',
+    status: 'In development',
     art: '/images/solutions/vsm-product.webp',
     artAlt: 'Patient wearable and bedside monitor sending vital readings to a nurse dashboard',
     title: 'Patient Monitoring (VSM)',
@@ -15,25 +24,25 @@ const SOLUTIONS = [
   {
     Icon: BarChart3,
     tag: 'Analytics',
-    status: 'Optional layer',
+    status: 'In development',
     art: '/images/platform-dashboard.svg',
     artAlt: 'Hospital dashboard showing active alerts and monitored areas',
     title: 'Command Dashboard & AI Analytics',
     desc: 'One operational view of patients, devices, and alerts. Optional AI analytics can summarize trends and support planning; core workflows remain useful without AI, with people making clinical decisions.',
   },
   {
-    Icon: ShieldAlert,
-    tag: 'Patient Safety',
-    status: 'Product preview',
-    art: '/images/safeward-observations.svg',
-    artAlt: 'SafeWard ward dashboard preview showing observation status, an early warning score, and escalation activity',
-    title: 'SafeWard',
-    desc: 'Digitise ward observations, surface early warning scores, remind staff when checks are due, and support timely clinical escalation.',
+    Icon: Radio,
+    tag: 'Infrastructure',
+    status: 'Core platform',
+    art: '/images/solutions/edge-gateway-product.webp',
+    artAlt: 'BLE wearables, room sensors, and asset tags connected through a local gateway',
+    title: 'BLE IoT Infrastructure',
+    desc: 'The enterprise-grade wireless mesh everything else depends on. Vendor-agnostic, secure, and designed for complex hospital campuses.',
   },
   {
     Icon: MapPin,
     tag: 'Operations',
-    status: 'Planned',
+    status: 'Roadmap',
     art: '/images/devices/asset-tracker.png',
     artAlt: 'Realistic BLE asset tracker tag used to locate hospital equipment',
     title: 'RTLS Asset Tracking',
@@ -42,7 +51,7 @@ const SOLUTIONS = [
   {
     Icon: Building2,
     tag: 'Infrastructure',
-    status: 'Planned',
+    status: 'Roadmap',
     art: '/images/solutions/connected-devices-product.webp',
     artAlt: 'Hospital bed, room, and patient devices connected to a shared network',
     title: 'Hospital Automation',
@@ -51,25 +60,16 @@ const SOLUTIONS = [
   {
     Icon: Layers3,
     tag: 'Intelligence',
-    status: 'Planned',
+    status: 'Roadmap',
     art: '/images/hero-connected-ward.webp',
     artAlt: 'Isometric hospital room with connected patient monitor, gateway, and care team',
     title: 'Hospital Digital Twin',
     desc: 'A live replica of your hospital floor. See capacity, movement, and environment data together and make decisions before problems occur.',
   },
   {
-    Icon: Radio,
-    tag: 'Infrastructure',
-    status: 'Core layer',
-    art: '/images/solutions/edge-gateway-product.webp',
-    artAlt: 'BLE wearables, room sensors, and asset tags connected through a local gateway',
-    title: 'BLE IoT Infrastructure',
-    desc: 'The enterprise-grade wireless mesh everything else depends on. Vendor-agnostic, secure, and designed for complex hospital campuses.',
-  },
-  {
     Icon: Tablet,
     tag: 'Patient Experience',
-    status: 'Planned',
+    status: 'Roadmap',
     art: '/images/devices/checkin-kiosk.png',
     artAlt: 'Freestanding touchscreen patient check-in kiosk',
     title: 'Self Service Kiosk',
@@ -78,12 +78,27 @@ const SOLUTIONS = [
   {
     Icon: Thermometer,
     tag: 'Facility Intelligence',
-    status: 'Planned',
+    status: 'Roadmap',
     art: '/images/devices/environment-sensor.png',
     artAlt: 'Wall-mounted temperature and humidity sensor for hospital rooms',
     title: 'Environmental Monitoring',
     desc: 'Room sensors help teams track conditions in critical spaces.',
-  },
+  }
+]
+
+const STATUS_COLOR = {
+  'Available for pilot': 'var(--highlight)',
+  'In development': 'var(--accent)',
+  'Core platform': 'var(--pal-marine)',
+}
+
+const CAPABILITIES = [
+  { Icon: Cpu,        title: 'BLE device & wearable integration', desc: 'Onboard vitals patches, RTLS tags, and room sensors from multiple vendors onto one secure BLE layer.' },
+  { Icon: Router,     title: 'Offline-first edge gateways',        desc: 'Local processing keeps alerts flowing through power cuts and patchy hospital networks, syncing when back online.' },
+  { Icon: Plug,       title: 'HIS / EMR integration',               desc: 'HL7 and FHIR-based interfaces so readings and observations land in the systems clinicians already use.' },
+  { Icon: Gauge,      title: 'Real-time dashboards',                desc: 'Ward, nurse-station, and command-centre views of patients, devices, and alerts in one place.' },
+  { Icon: Smartphone, title: 'Mobile alerts & escalation',          desc: 'Route the right alert to the right nurse’s phone, with acknowledgement and escalation trails.' },
+  { Icon: Network,    title: 'Hospital IoT network design',         desc: 'Site surveys, gateway placement, and rollout planning for wards, ICUs, and multi-building campuses.' },
 ]
 
 const WHY = [
@@ -117,7 +132,7 @@ export default function Home() {
         position: 'relative',
         padding: '80px 0 72px',
         overflow: 'hidden',
-        background: 'linear-gradient(160deg, var(--cream) 60%, #eaf0e3 100%)',
+        background: 'linear-gradient(160deg, var(--cream) 60%, #e1f2f1 100%)',
       }}>
         <div className="dot-bg" />
 
@@ -125,7 +140,7 @@ export default function Home() {
         <div style={{
           position:'absolute', top:-80, right:-100,
           width:500, height:500, borderRadius:'50%',
-          background:'radial-gradient(circle, rgba(20,113,186,0.08) 0%, transparent 70%)',
+          background:'radial-gradient(circle, rgba(61,110,145,0.08) 0%, transparent 70%)',
           pointerEvents:'none',
         }} />
 
@@ -144,7 +159,7 @@ export default function Home() {
                 border:'1px solid var(--border)',
               }} className="animate-fade-up">
                 <span style={{ width:7, height:7, borderRadius:'50%', background:'#e0a020', display:'inline-block', animation:'pulse-soft 1.8s ease-in-out infinite' }} />
-                Early Stage · Actively building
+                Connected Care Infrastructure · Pilots open
               </div>
 
               <h1 className="animate-fade-up delay-1" style={{
@@ -156,7 +171,7 @@ export default function Home() {
                 maxWidth:620,
                 color:'var(--teal-dark)',
               }}>
-                Connecting every corner of your <em style={{ color:'var(--accent)', fontStyle:'italic' }}>hospital.</em>
+                Connecting every corner of your <em style={{ color:'var(--highlight)', fontStyle:'italic' }}>hospital.</em>
               </h1>
 
               <p className="animate-fade-up delay-2" style={{
@@ -222,7 +237,7 @@ export default function Home() {
         <div className="container">
           <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-end', flexWrap:'wrap', gap:20, marginBottom:48 }}>
             <div>
-              <div className="section-label">What We're Building</div>
+              <div className="section-label">The Platform</div>
               <h2 style={{ fontSize:'clamp(28px,3.8vw,46px)', maxWidth:420, fontWeight:400, lineHeight:1.2 }}>
                 Connected care.<br/>One platform.
               </h2>
@@ -235,7 +250,6 @@ export default function Home() {
               <div key={sol.title} className="card" style={{ cursor:'default' }}>
                 <div className="home-product-art-frame">
                   <img className="home-product-art" src={sol.art} alt={sol.artAlt} loading="lazy" />
-                  <small>Illustrative equipment</small>
                 </div>
                 <div style={{ display:'flex', alignItems:'center', gap:12, marginBottom:16, flexWrap:'wrap' }}>
                   <span className="home-module-icon"><sol.Icon size={20}/></span>
@@ -243,12 +257,35 @@ export default function Home() {
                   <span style={{
                     marginLeft:'auto', fontSize:10, fontWeight:700,
                     letterSpacing:'0.06em', textTransform:'uppercase',
-                    color: sol.status === 'In active development' ? 'var(--accent)' : 'var(--text-muted)',
+                    color: STATUS_COLOR[sol.status] || 'var(--text-muted)',
                   }}>{sol.status}</span>
                 </div>
                 <h3 style={{ fontFamily:'var(--font-head)', fontSize:20, fontWeight:400, marginBottom:10 }}>{sol.title}</h3>
                 <p style={{ color:'var(--text-secondary)', fontSize:14, lineHeight:1.75 }}>{sol.desc}</p>
                 {sol.title === 'SafeWard' && <Link to="/safeward" className="home-safeward-link">Explore SafeWard <span aria-hidden="true">→</span></Link>}
+              </div>
+            ))}
+          </div>
+          <p className="home-footnote">Product imagery is illustrative. Module status reflects our current roadmap.</p>
+        </div>
+      </section>
+
+      {/* ── CAPABILITIES ───────────────────────────── */}
+      <section className="section capabilities-section">
+        <div className="container">
+          <div className="capabilities-head">
+            <div>
+              <div className="section-label">Capabilities</div>
+              <h2>What our team <em>delivers.</em></h2>
+            </div>
+            <p>Beyond the modules, we design, integrate, and support the full connected-care stack — from the device on the patient to the alert on the nurse’s phone.</p>
+          </div>
+          <div className="capabilities-grid">
+            {CAPABILITIES.map(({ Icon, title, desc }) => (
+              <div key={title} className="capability-item">
+                <span className="capability-icon"><Icon size={20}/></span>
+                <h3>{title}</h3>
+                <p>{desc}</p>
               </div>
             ))}
           </div>
@@ -292,7 +329,7 @@ export default function Home() {
         <div style={{
           position:'absolute', top:-60, right:-60,
           width:400, height:400, borderRadius:'50%',
-          background:'radial-gradient(circle, rgba(205,214,208,0.08) 0%, transparent 70%)',
+          background:'radial-gradient(circle, rgba(198,221,219,0.08) 0%, transparent 70%)',
           pointerEvents:'none',
         }} />
         <div className="container" style={{ position:'relative', zIndex:1 }}>
@@ -301,18 +338,18 @@ export default function Home() {
               <div style={{
                 display:'inline-flex', alignItems:'center', gap:7,
                 padding:'5px 13px',
-                background:'rgba(205,214,208,0.15)',
+                background:'rgba(198,221,219,0.15)',
                 borderRadius:100, fontSize:11, fontWeight:600,
-                color:'#cdd6d0', letterSpacing:'0.1em',
+                color:'#c6dddb', letterSpacing:'0.1em',
                 textTransform:'uppercase', marginBottom:20,
               }}>
-                <span style={{ width:6, height:6, borderRadius:'50%', background:'#7ec86e', display:'inline-block' }} />
-                Early Access Open
+                <span style={{ width:6, height:6, borderRadius:'50%', background:'#78acbe', display:'inline-block' }} />
+                Pilot Programme Open
               </div>
-              <h2 style={{ fontFamily:'var(--font-head)', fontSize:'clamp(26px,3.5vw,44px)', color:'#f8f8ec', fontWeight:400, marginBottom:16, lineHeight:1.2 }}>
-                We're in development.<br/>We'd love a partner.
+              <h2 style={{ fontFamily:'var(--font-head)', fontSize:'clamp(26px,3.5vw,44px)', color:'#edf7f7', fontWeight:400, marginBottom:16, lineHeight:1.2 }}>
+                Shape connected care<br/>with us.
               </h2>
-              <p style={{ color:'#aababa', fontSize:16, lineHeight:1.75, maxWidth:420 }}>
+              <p style={{ color:'#9fc0c5', fontSize:16, lineHeight:1.75, maxWidth:420 }}>
                 If you run a hospital or clinic and want to be involved early — as a pilot site, 
                 advisor, or integration partner — we'd genuinely love to talk.
               </p>
@@ -326,18 +363,18 @@ export default function Home() {
               ].map(item => (
                 <div key={item.t} style={{
                   display:'flex', gap:16, padding:'18px 20px',
-                  background:'rgba(205,214,208,0.08)',
-                  border:'1px solid rgba(205,214,208,0.15)',
+                  background:'rgba(198,221,219,0.08)',
+                  border:'1px solid rgba(198,221,219,0.15)',
                   borderRadius:10,
                 }}>
                   <span style={{ fontSize:20 }}>{item.icon}</span>
                   <div>
-                    <div style={{ color:'#cdd6d0', fontWeight:600, fontSize:14, marginBottom:3 }}>{item.t}</div>
-                    <div style={{ color:'#aababa', fontSize:13 }}>{item.d}</div>
+                    <div style={{ color:'#c6dddb', fontWeight:600, fontSize:14, marginBottom:3 }}>{item.t}</div>
+                    <div style={{ color:'#9fc0c5', fontSize:13 }}>{item.d}</div>
                   </div>
                 </div>
               ))}
-              <Link to="/contact" className="btn btn-primary" style={{ marginTop:6, justifyContent:'center', fontSize:15 }}>
+              <Link to="/contact" className="btn btn-signal" style={{ marginTop:6, justifyContent:'center', fontSize:15 }}>
                 Get in Touch →
               </Link>
             </div>
