@@ -25,7 +25,7 @@ export default function EcosystemFlow() {
           <div className="flow-connector connector-one" aria-hidden="true"><span className="connector-line"/><span className="signal-packet"/><ArrowRight size={17}/><small>secure signal</small></div>
 
           <article className="flow-scene platform-scene">
-            <div className="scene-heading"><span className="scene-number">02</span><div><b>AnantLink platform</b><small>Local processing + context</small></div></div>
+            <div className="scene-heading"><span className="scene-number">02</span><div><b>AnantLink HospitalOS</b><small>Local processing + context</small></div></div>
             <div className="platform-art">
               <img className="flow-dashboard-image" src="/images/platform-dashboard.svg" alt="AnantLink hospital dashboard with patient readings, device status, room context, and care team alerts" loading="lazy" />
               <div className="platform-routes"><div><Radio size={15}/><span>Device signal received</span><Check size={14}/></div><div><Activity size={15}/><span>Patient + room context</span><Check size={14}/></div><div><Bell size={15}/><span>Route to assigned team</span><i className="route-active"/></div></div>

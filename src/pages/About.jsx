@@ -52,7 +52,7 @@ export default function About() {
               </p>
               <div style={{ display:'flex', gap:12, flexWrap:'wrap' }}>
                 <Link to="/contact" className="btn btn-primary">Partner with us</Link>
-                <Link to="/solutions" className="btn btn-ghost">See the platform →</Link>
+                <Link to="/solutions" className="btn btn-ghost">See HospitalOS →</Link>
               </div>
             </div>
 

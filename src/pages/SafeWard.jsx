@@ -67,7 +67,7 @@ export default function SafeWard() {
       </section>
 
       <section className="safeward-ai-note">
-        <div className="container safeward-ai-inner"><div><div className="section-label">Part of the SmartCare IoMT ecosystem</div><h2>Useful without AI. Ready to connect.</h2><p>SafeWard’s core workflow is digital observations, the hospital-approved EWS, reminders, and escalation. Optional analytics can be added later when data quality, clinical governance, and the hospital’s needs support it. AI does not replace clinician review.</p></div><Link to="/solutions" className="btn btn-outline">Explore the platform <ArrowRight size={15}/></Link></div>
+        <div className="container safeward-ai-inner"><div><div className="section-label">Part of AnantLink HospitalOS</div><h2>Useful without AI. Ready to connect.</h2><p>SafeWard’s core workflow is digital observations, the hospital-approved EWS, reminders, and escalation. Optional analytics can be added later when data quality, clinical governance, and the hospital’s needs support it. AI does not replace clinician review.</p></div><Link to="/solutions" className="btn btn-outline">Explore the platform <ArrowRight size={15}/></Link></div>
       </section>
 
       <section className="safeward-bottom-cta"><div className="container"><span>One ward · 12 weeks · shared evaluation</span><h2>See if SafeWard fits your ward.</h2><p>Start with your current observation workflow and the measures that matter to your team.</p><Link to="/contact" className="btn btn-primary">Talk about a pilot →</Link></div></section>

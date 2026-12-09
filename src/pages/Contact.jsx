@@ -16,7 +16,7 @@ const INTERESTS = [
   'Digital Twin',
   'AI Analytics',
   'BLE Infrastructure',
-  'Full Platform',
+  'Full HospitalOS Suite',
   'Pilot Partnership',
   'Technology Integration',
   'Just exploring',

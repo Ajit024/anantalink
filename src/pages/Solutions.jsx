@@ -172,24 +172,24 @@ export default function Solutions() {
         <div className="dot-bg" />
         <div className="container solutions-hero-grid" style={{ position:'relative', zIndex:1 }}>
           <div>
-            <div className="section-label">Platform Modules</div>
+            <div className="section-label">HospitalOS Modules</div>
             <h1 style={{ fontSize:'clamp(34px,5vw,62px)', fontWeight:400, letterSpacing:'-0.02em', maxWidth:600, marginBottom:20, lineHeight:1.1 }}>
               Start where your hospital hurts most.
             </h1>
             <p style={{ color:'var(--text-secondary)', fontSize:17, maxWidth:520, lineHeight:1.75 }}>
-              A modular connected-care platform. Begin with one workflow and expand as your needs grow. AI analytics is optional; core observation and escalation workflows do not depend on it.
+              AnantLink HospitalOS is a modular hospital operating layer. Begin with one workflow and expand as your needs grow. AI analytics is optional; core observation and escalation workflows do not depend on it.
             </p>
           </div>
           <div className="solutions-screen iso-device-frame">
-            <div className="solutions-screen-head"><span>PLATFORM PREVIEW</span><small>Sample dashboard data</small></div>
-            <img src="/images/platform-dashboard.svg" alt="AnantLink hospital dashboard interface preview" />
+            <div className="solutions-screen-head"><span>HOSPITALOS PREVIEW</span><small>Sample dashboard data</small></div>
+            <img src="/images/platform-dashboard.svg" alt="AnantLink HospitalOS dashboard interface preview" />
           </div>
         </div>
       </section>
 
       <section className="safeward-callout" aria-label="SafeWard pilot model">
         <div className="container safeward-callout-inner">
-          <div><span className="section-label">Featured product</span><h2>SafeWard · Safer Wards. Smarter Care. Timely Action.</h2><p>Digitise observations, prompt timely checks, and make escalation activity visible—starting with one ward and a 12-week pilot.</p></div>
+          <div><span className="section-label">Featured HospitalOS module</span><h2>SafeWard · Safer Wards. Smarter Care. Timely Action.</h2><p>Digitise observations, prompt timely checks, and make escalation activity visible—starting with one ward and a 12-week pilot.</p></div>
           <Link to="/safeward" className="btn btn-primary">Explore SafeWard →</Link>
         </div>
       </section>

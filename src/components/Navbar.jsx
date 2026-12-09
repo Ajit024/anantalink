@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router'
 
 const NAV_LINKS = [
-  { label: 'Platform', to: '/solutions' },
+  { label: 'HospitalOS', to: '/solutions' },
   { label: 'SafeWard', to: '/safeward' },
   { label: 'Hospital in Motion', to: '/experience' },
   { label: 'Demo', to: '/demo' },

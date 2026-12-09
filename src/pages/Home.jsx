@@ -159,11 +159,11 @@ export default function Home() {
                 border:'1px solid var(--border)',
               }} className="animate-fade-up">
                 <span style={{ width:7, height:7, borderRadius:'50%', background:'#e0a020', display:'inline-block', animation:'pulse-soft 1.8s ease-in-out infinite' }} />
-                Connected Care Infrastructure · Pilots open
+                AnantLink HospitalOS · Pilots open
               </div>
 
               <h1 className="animate-fade-up delay-1" style={{
-                fontSize:'clamp(42px,5.1vw,66px)',
+                fontSize:'clamp(36px,4.4vw,58px)',
                 fontWeight:400,
                 letterSpacing:'-0.02em',
                 lineHeight: 1.1,
@@ -171,7 +171,7 @@ export default function Home() {
                 maxWidth:620,
                 color:'var(--teal-dark)',
               }}>
-                Connecting every corner of your <em style={{ color:'var(--highlight)', fontStyle:'italic' }}>hospital.</em>
+                Your hospital is connected.<br/>But is everything <em style={{ color:'var(--highlight)', fontStyle:'italic' }}>working together?</em>
               </h1>
 
               <p className="animate-fade-up delay-2" style={{
@@ -181,9 +181,11 @@ export default function Home() {
                 lineHeight:1.75,
                 marginBottom:40,
               }}>
-                AnantLink is Connected Care Infrastructure — patient monitoring, SafeWard
-                observations, asset tracking, and hospital workflows in one modular platform.
-                Optional AI analytics can support operational review when it adds value.
+                Missed vitals. Lost equipment. Siloed systems. Across wards, ICUs, biomedical,
+                facilities, and administration, critical signals
+                still live on paper, in disconnected systems, or nowhere at all. AnantLink connects
+                patients, devices, spaces, and teams across the entire hospital — so every
+                department sees what matters and acts in time.
                 <br /><br />
                 <strong style={{ color:'var(--teal-dark)' }}>Vendor-neutral. Offline-first. Compliance-native.</strong>
               </p>
@@ -193,7 +195,7 @@ export default function Home() {
                   Book a Discovery Call
                 </Link>
                 <Link to="/solutions" className="btn btn-ghost" style={{ fontSize:15 }}>
-                  See the Platform →
+                  Explore HospitalOS →
                 </Link>
               </div>
 
@@ -237,12 +239,21 @@ export default function Home() {
         <div className="container">
           <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-end', flexWrap:'wrap', gap:20, marginBottom:48 }}>
             <div>
-              <div className="section-label">The Platform</div>
-              <h2 style={{ fontSize:'clamp(28px,3.8vw,46px)', maxWidth:420, fontWeight:400, lineHeight:1.2 }}>
-                Connected care.<br/>One platform.
+              <div className="section-label">AnantLink HospitalOS</div>
+              <h2 style={{ fontSize:'clamp(28px,3.8vw,46px)', maxWidth:640, fontWeight:400, lineHeight:1.2 }}>
+                One operating layer.<br/>Every <em style={{ color:'var(--highlight)', fontStyle:'italic' }}>department.</em>
               </h2>
+              <p className="hospitalos-intro">
+                Monitors, nurse-call, HIS, BMS, CCTV, and tracking tags each run in their own silo.
+                <strong> HospitalOS</strong> is the operating layer that brings them together — one
+                infrastructure, one view, and coordinated action from the bedside to the boardroom.
+              </p>
+              <ul className="hospitalos-pillars" aria-label="HospitalOS pillars">
+                <li>Clinical</li><li>Operations</li><li>Facilities</li><li>Patient Experience</li><li>Intelligence</li>
+                <li className="is-foundation">on one Connected Infrastructure layer</li>
+              </ul>
             </div>
-            <Link to="/solutions" className="btn btn-outline">Explore all modules</Link>
+            <Link to="/solutions" className="btn btn-outline">All HospitalOS modules</Link>
           </div>
 
           <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fill, minmax(300px, 1fr))', gap:18 }}>
@@ -276,9 +287,9 @@ export default function Home() {
           <div className="capabilities-head">
             <div>
               <div className="section-label">Capabilities</div>
-              <h2>What our team <em>delivers.</em></h2>
+              <h2>What we deliver with <em>HospitalOS.</em></h2>
             </div>
-            <p>Beyond the modules, we design, integrate, and support the full connected-care stack — from the device on the patient to the alert on the nurse’s phone.</p>
+            <p>Beyond the modules, we design, integrate, and support the full HospitalOS stack — from the device on the patient to the alert on the nurse’s phone.</p>
           </div>
           <div className="capabilities-grid">
             {CAPABILITIES.map(({ Icon, title, desc }) => (

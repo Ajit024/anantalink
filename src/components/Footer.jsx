@@ -8,7 +8,7 @@ const SOLUTIONS = [
   'Environmental Monitoring',
   'RTLS Asset Tracking',
   'Hospital Automation',
-  'Digital Twin Platform',
+  'Hospital Digital Twin',
   'BLE IoT Infrastructure',
   'Optional AI & Operational Analytics',
 ]
@@ -16,7 +16,7 @@ const SOLUTIONS = [
 const COMPANY = [
   { label: 'About Us',  to: '/about' },
   { label: 'Hospital in Motion', to: '/experience' },
-  { label: 'Platform', to: '/solutions' },
+  { label: 'HospitalOS', to: '/solutions' },
   { label: 'Contact',   to: '/contact' },
 ]
 
@@ -48,7 +48,7 @@ export default function Footer() {
               />
             </Link>
             <p style={{ color:'#9fc0c5', fontSize:14, lineHeight:1.7, maxWidth:240 }}>
-              Innovating Care with Connected Solutions — a modular IoMT platform for smart hospitals.
+              Innovating Care with Connected Solutions — HospitalOS, the modular operating layer for connected hospitals.
             </p>
             <div style={{ display:'flex', gap:10, marginTop:22 }}>
               {[
