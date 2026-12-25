@@ -1,12 +1,11 @@
 # AnantLink
 
-AnantLink is building connected-care infrastructure for hospitals in India. Its modular suite, AnantLink HospitalOS, is intended to connect patient monitoring, patient and equipment real-time location (RTLS), fall alerts, indoor environment monitoring, and hospital workflows with existing systems. Product examples and hospital walkthroughs on this site are simulations unless explicitly stated otherwise.
+AnantLink makes a QR equipment register for hospitals in India: scan a machine's label to see its status, report a fault, and check its service history. It does not show live location. It is part of AnantLink HospitalOS, a modular suite. Patient monitoring, SafeWard and indoor environment monitoring are in development. Real-time location (RTLS), automation, kiosks and digital twin are on the roadmap. Product examples and hospital walkthroughs on this site are simulations unless explicitly stated otherwise.
 
 ## Main pages
 - [Home](https://anantlink.com/): HospitalOS overview and connected-care workflow.
-- [HospitalOS modules](https://anantlink.com/solutions): Hospital monitoring, RTLS, asset tracking, environment, and automation modules.
-- [Hospital in Motion](https://anantlink.com/experience): Simulated campus walkthrough and device demonstrations.
-- [Product workflows](https://anantlink.com/demo): Sample signal-to-response workflows.
+- [HospitalOS modules](https://anantlink.com/solutions): Equipment register, and the modules in development or on the roadmap.
+- [Demo](https://anantlink.com/demo): Equipment register screens, and a simulated hospital showing modules still in development or on the roadmap.
 - [About](https://anantlink.com/about): Company and platform architecture.
 - [Contact](https://anantlink.com/contact): Contact and pilot enquiry form.
 
@@ -14,4 +13,4 @@ AnantLink is building connected-care infrastructure for hospitals in India. Its 
 - Name: AnantLink
 - Website: https://anantlink.com/
 - Contact: contact@anantlink.com
-- Location: Hyderabad, India
+- Location: Ludhiana, Punjab, India

@@ -2,6 +2,7 @@ import { Link } from 'react-router'
 import { Instagram, Linkedin, Mail, MapPin, MessageCircle, Youtube } from 'lucide-react'
 
 const SOLUTIONS = [
+  'Equipment Register',
   'Patient Monitoring',
   'SafeWard by AnantLink',
   'Self Service Kiosk',
@@ -15,9 +16,10 @@ const SOLUTIONS = [
 
 const COMPANY = [
   { label: 'About Us',  to: '/about' },
-  { label: 'Hospital in Motion', to: '/experience' },
+  { label: 'Demo', to: '/demo' },
   { label: 'HospitalOS', to: '/solutions' },
   { label: 'Contact',   to: '/contact' },
+  { label: 'Privacy',   to: '/privacy' },
 ]
 
 export default function Footer() {
@@ -61,7 +63,7 @@ export default function Footer() {
                   border:'1px solid rgba(198,221,219,0.25)',
                   borderRadius:7,
                   display:'flex', alignItems:'center', justifyContent:'center',
-                  color:'#9fc0c5', fontSize:10, fontWeight:700,
+                  color:'#9fc0c5', fontSize:11, fontWeight:700,
                   transition:'all 0.2s',
                 }}
                 onMouseEnter={e=>{e.currentTarget.style.borderColor='#c6dddb';e.currentTarget.style.color='#edf7f7'}}
@@ -111,8 +113,7 @@ export default function Footer() {
               Get In Touch
             </h4>
             <div style={{ display:'flex', flexDirection:'column', gap:12 }}>
-              <FRow Icon={MapPin} text="Registered office · Hyderabad, Telangana, India" />
-              <FRow Icon={MapPin} text="Working locations · Hospital and pilot sites across India" />
+              <FRow Icon={MapPin} text="Ludhiana, Punjab, India" />
               <FRow Icon={Mail} text="contact@anantlink.com" href="mailto:contact@anantlink.com" />
               <FRow Icon={MessageCircle} text="+91 91487-14987 · WhatsApp" href="https://wa.me/919148714987" />
             </div>
@@ -122,8 +123,8 @@ export default function Footer() {
                 background:'rgba(198,221,219,0.12)',
                 border:'1px solid rgba(198,221,219,0.2)',
                 borderRadius:100, fontSize:11, fontWeight:600,
-                color:'#c6dddb', letterSpacing:'0.07em', textTransform:'uppercase',
-              }}>Compliance-First Design</span>
+                color:'#c6dddb', letterSpacing:'0.02em',
+              }}>Innovating Care with Connected Solutions</span>
             </div>
           </div>
         </div>
@@ -137,6 +138,9 @@ export default function Footer() {
         }}>
           <p style={{ color:'#5d879d', fontSize:12 }}>
             © {new Date().getFullYear()} AnantLink · All rights reserved.
+          </p>
+          <p style={{ color:'#9fc0c5', fontSize:12 }}>
+            People and hospital pictures are made with AI. They do not show real staff, patients, customers or hospitals.
           </p>
         </div>
       </div>

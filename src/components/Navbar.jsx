@@ -4,7 +4,6 @@ import { Link, useLocation } from 'react-router'
 const NAV_LINKS = [
   { label: 'HospitalOS', to: '/solutions' },
   { label: 'SafeWard', to: '/safeward' },
-  { label: 'Hospital in Motion', to: '/experience' },
   { label: 'Demo', to: '/demo' },
   { label: 'About',     to: '/about'     },
   { label: 'Contact',   to: '/contact'   },
@@ -37,7 +36,6 @@ export default function Navbar() {
       boxShadow: scrolled ? '0 1px 12px rgba(49,79,109,0.08)' : 'none',
     }}>
       <div className="site-announcement">
-        <span className="announcement-mark" aria-hidden="true">✦</span>
         <span>Now onboarding pilot hospitals &amp; technology partners —</span>
         <Link to="/contact">get in touch</Link>
       </div>
@@ -82,9 +80,9 @@ export default function Navbar() {
         </nav>
 
         {/* Hamburger */}
-        <button onClick={() => setOpen(o => !o)} aria-label="Menu"
+        <button onClick={() => setOpen(o => !o)} aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open}
           className="hamburger"
-          style={{ marginLeft:'auto', background:'none', border:'none', cursor:'pointer', display:'none', flexDirection:'column', gap:5, padding:8 }}>
+          style={{ marginLeft:'auto', background:'none', border:'none', cursor:'pointer', display:'none', flexDirection:'column', gap:5, padding:11, minWidth:44, minHeight:44 }}>
           {[0,1,2].map(i => (
             <span key={i} style={{
               display:'block', width:22, height:2,

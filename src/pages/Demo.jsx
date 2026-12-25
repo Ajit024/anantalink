@@ -1,54 +1,63 @@
 import { Link } from 'react-router'
-import { Activity, ArrowUpRight, Building2, HeartPulse, LayoutDashboard, Radio, Tablet, Thermometer } from 'lucide-react'
-import DemoDeviceSimulator from '../components/DemoDeviceSimulator'
+import { ArrowRight } from 'lucide-react'
+import HospitalMap from '../components/HospitalMap'
 
-const SHOWCASE = [
-  { title: 'Patient monitoring', tag: 'Clinical care', text: 'Wearable and bedside signals reach the care team as clear, timely alerts.', Icon: HeartPulse, color: 'coral', steps: ['Patient', 'Vitals', 'Nurse'] },
-  { title: 'Self service kiosk', tag: 'Patient experience', text: 'A guided check-in helps patients move from reception to the right department.', Icon: Tablet, color: 'blue', steps: ['Check in', 'Get token', 'See care team'] },
-  { title: 'Environmental monitoring', tag: 'Facility intelligence', text: 'Room sensors keep teams informed about conditions in critical spaces.', Icon: Thermometer, color: 'amber', steps: ['Room sensor', 'Live reading', 'Team alert'] },
-  { title: 'Connected infrastructure', tag: 'Hospital operations', text: 'Building systems and connected devices share one operational view.', Icon: Building2, color: 'violet', steps: ['Devices', 'AnantLink', 'Operations'] },
+const STEPS = [
+  { title: 'Scan the label', desc: 'Each machine carries a QR label. A phone scan opens its record: ward, status and next service date.' },
+  { title: 'Report a fault', desc: 'Staff report the problem from the same screen. It goes on the record of that machine.' },
+  { title: 'See what is due', desc: 'The biomedical team sees which machines are broken and which need service.' },
 ]
 
 export default function Demo() {
-  return <main className="demo-page">
-    <section className="demo-hero">
-      <div className="demo-hero-wash" aria-hidden="true" />
-      <div className="container demo-hero-grid">
-        <div className="demo-intro">
-          <span className="demo-eyebrow"><span/> Product in practice</span>
-          <h1>See how the pieces<br/>work <em>together.</em></h1>
-          <p>A connected hospital is a collection of small, useful handoffs. Here’s how a signal can travel from a room to the people who can act on it.</p>
-          <Link className="btn btn-primary" to="/contact">Talk through a workflow <ArrowUpRight size={16}/></Link>
+  return (
+    <main className="hp">
+      <section className="hp-hero hp-hero-short" style={{ '--hp-blur': 'url(/images/photos/engineer-pump-blur.webp)' }}>
+        <div className="hp-hero-copy">
+          <p className="hp-kicker">Demo</p>
+          <h1>See it before you <em>talk to us.</em></h1>
+          <p className="hp-lede">
+            First, the equipment register you can start with now. Then a simulated hospital with the modules we are building next.
+          </p>
+          <div className="hp-ctas">
+            <Link to="/contact" className="btn btn-primary btn-lg">Ask for a live demo <ArrowRight size={17} /></Link>
+            <a href="#hospital-map" className="hp-link">Try the hospital map</a>
+          </div>
         </div>
-        <div className="demo-dashboard">
-          <div className="demo-dashboard-top"><span><LayoutDashboard size={15}/> Operations overview</span><small><i/> Sample interface</small></div>
-          <img src="/images/platform-dashboard.svg" alt="AnantLink hospital operations dashboard with sample readings and alerts" />
-          <div className="demo-dashboard-foot"><span><i className="live-dot"/> Connected devices</span><b>Example product screen</b></div>
+        <div className="hp-hero-visual">
+          <img className="hp-photo hp-photo-demo" src="/images/photos/engineer-pump.webp" width="1600" height="1120" fetchpriority="high"
+            alt="A biomedical engineer checks an infusion pump in an equipment room" />
+          <figure className="hp-phone">
+            <img src="/images/photos/app-phone.webp" width="780" height="1236"
+              alt="SmartHospital phone app listing hospital machines, their status and when service is due" />
+            <figcaption>Real app screen, demo data</figcaption>
+          </figure>
         </div>
-      </div>
-      <div className="demo-hero-note"><span>01</span> One workflow at a time <i/> <span>02</span> Connected care</div>
-    </section>
+      </section>
 
-    <section className="demo-showcase section">
-      <div className="container">
-        <div className="demo-section-heading"><div><div className="section-label">Connected workflows</div><h2>From signal to next step.</h2></div><p>Each view below shows a practical path through people, devices, and the platform.</p></div>
-        <div className="demo-workflows">
-          {SHOWCASE.map((item, i) => <article className={`workflow-card workflow-${item.color}`} key={item.title}>
-            <div className="workflow-card-head"><span className="workflow-icon"><item.Icon size={20}/></span><span className="tag">{item.tag}</span><small>0{i + 1}</small></div>
-            <h3>{item.title}</h3><p>{item.text}</p>
-            <div className="workflow-scene" aria-label={`${item.steps.join(' to ')} workflow`}>
-              <div className="workflow-route"><i/><i/></div>
-              {item.steps.map((step, j) => <div className={`workflow-node node-${j}`} key={step}>
-                <span className="workflow-node-art">{j === 0 ? <Radio size={18}/> : j === 1 ? <Activity size={18}/> : <HeartPulse size={18}/>}</span><b>{step}</b>
-              </div>)}
-            </div>
-            <div className="workflow-caption"><span className="workflow-pulse"/> Signal moves with the workflow</div>
-          </article>)}
+      <section className="section" id="equipment-demo">
+        <div className="container">
+          <p className="hp-kicker">Equipment register. Available now</p>
+          <h2>One list for every machine.</h2>
+          <figure className="hp-laptop hp-laptop-wide">
+            <img src="/images/photos/app-equipment.webp" width="1600" height="817" loading="lazy"
+              alt="Equipment list in the SmartHospital app: ten machines with ward, status and next service date" />
+            <figcaption>Real app screen with demo data. Uses QR labels, does not show live location.</figcaption>
+          </figure>
+          <ol className="hp-steps hp-steps-even">
+            {STEPS.map(s => <li key={s.title}><h3>{s.title}</h3><p>{s.desc}</p></li>)}
+          </ol>
         </div>
-        <DemoDeviceSimulator />
-      </div>
-    </section>
+      </section>
 
-    <section className="demo-cta"><div className="container demo-cta-inner"><div><div className="section-label">A real conversation</div><h2>Have a workflow in mind?</h2><p>Tell us where a handoff gets difficult. We’ll map the first useful step together.</p></div><Link to="/contact" className="btn btn-primary">Start a conversation <ArrowUpRight size={16}/></Link></div></section>
-  </main>
+      <HospitalMap />
+
+      <section className="section hp-demo-end">
+        <div className="container">
+          <h2>Want to see it with your own machines?</h2>
+          <p className="hp-lede">Book a free equipment check. We label a few machines and show you the register working.</p>
+          <Link to="/contact" className="btn btn-primary btn-lg">Book a free equipment check <ArrowRight size={17} /></Link>
+        </div>
+      </section>
+    </main>
+  )
 }

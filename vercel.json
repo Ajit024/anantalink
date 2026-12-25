@@ -1,10 +1,13 @@
 {
+  "redirects": [
+    { "source": "/experience", "destination": "/demo", "permanent": false }
+  ],
   "rewrites": [
     { "source": "/solutions", "destination": "/solutions/index.html" },
     { "source": "/about", "destination": "/about/index.html" },
     { "source": "/contact", "destination": "/contact/index.html" },
     { "source": "/demo", "destination": "/demo/index.html" },
-    { "source": "/experience", "destination": "/experience/index.html" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/safeward", "destination": "/safeward/index.html" },
+    { "source": "/privacy", "destination": "/privacy/index.html" }
   ]
 }

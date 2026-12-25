@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { cloneElement, useId, useState } from 'react'
+import { Link } from 'react-router'
 import emailjs from '@emailjs/browser'
-import { ClipboardList, MessagesSquare, Route, Mail, MapPin, Phone } from 'lucide-react'
+import { ClipboardList, MessagesSquare, Route, Mail, Phone } from 'lucide-react'
 
 // ── Replace these three values with yours from emailjs.com ────────────────────
 const EMAILJS_SERVICE_ID  = 'service_vu7phko'   // e.g. 'service_abc123'
@@ -9,7 +10,8 @@ const EMAILJS_PUBLIC_KEY  = 'E87xiLqgL7OvXp5Io'   // e.g. 'aBcDeFgHiJkLmNoP'
 // ─────────────────────────────────────────────────────────────────────────────
 
 const INTERESTS = [
-  'SafeWard patient safety pilot',
+  'Equipment register',
+  'SafeWard (in development)',
   'Patient Monitoring',
   'RTLS Asset Tracking',
   'Hospital Automation',
@@ -94,12 +96,11 @@ export default function Contact() {
   return (
     <main>
       {/* ── HERO ── */}
-      <section style={{ position:'relative', padding:'80px 0 56px', background:'var(--bg-surface)', overflow:'hidden' }}>
-        <div className="dot-bg" />
+      <section style={{ position:'relative', padding:'56px 0', background:'linear-gradient(var(--pal-honeydew) 55%, var(--bg-base))', overflow:'hidden' }}>
         <div className="container contact-hero-grid" style={{ position:'relative', zIndex:1 }}>
           <div>
-            <div className="section-label">Get in Touch</div>
-            <h1 style={{ fontSize:'clamp(32px,5vw,58px)', fontWeight:400, letterSpacing:'-0.02em', maxWidth:560, lineHeight:1.1, marginBottom:18 }}>
+            <p className="hp-kicker">Get in Touch</p>
+            <h1 style={{ fontSize:'clamp(32px,5vw,58px)', letterSpacing:'-0.02em', maxWidth:560, lineHeight:1.1, marginBottom:18 }}>
               Let's find out if we're a good fit.
             </h1>
             <p style={{ color:'var(--text-secondary)', fontSize:17, maxWidth:460, lineHeight:1.75 }}>
@@ -107,10 +108,7 @@ export default function Contact() {
               Tell us about your hospital and what you're trying to improve.
             </p>
           </div>
-          <figure className="contact-hero-image">
-            <img src="/images/contact-connected-care.png" alt="Nurses reviewing a tablet beside a patient monitor and connected room sensor" />
-            <figcaption>Care team · patient monitor · connected room sensor</figcaption>
-          </figure>
+          <img className="hp-photo contact-photo" src="/images/photos/front-desk.webp" width="1600" height="992" fetchpriority="high" alt="A woman at a hospital front desk talks to a visitor" />
         </div>
       </section>
 
@@ -121,7 +119,7 @@ export default function Contact() {
 
             {/* Left */}
             <div>
-              <h2 style={{ fontFamily:'var(--font-head)', fontSize:24, fontWeight:400, marginBottom:10 }}>
+              <h2 style={{ fontFamily:'var(--font-head)', fontSize:24, marginBottom:10 }}>
                 A straightforward first conversation.
               </h2>
               <p style={{ color:'var(--text-secondary)', fontSize:14, lineHeight:1.7, marginBottom:22 }}>
@@ -147,8 +145,6 @@ export default function Contact() {
                 <div style={{ display:'flex', flexDirection:'column', gap:10 }}>
                   <FRow Icon={Phone} t="+91 91487-14987 · WhatsApp" href="https://wa.me/919148714987" />
                   <FRow Icon={Mail} t="contact@anantlink.com" href="mailto:contact@anantlink.com" />
-                  <FRow Icon={MapPin} t="Registered office · Hyderabad, Telangana, India" />
-                  <FRow Icon={MapPin} t="Working locations · Hospital and pilot sites across India" />
                 </div>
               </div>
             </div>
@@ -158,7 +154,7 @@ export default function Contact() {
               {sent ? (
                 <div style={{ textAlign:'center', padding:'40px 0' }}>
                   <div style={{ fontSize:48, marginBottom:18 }}>🙏</div>
-                  <h3 style={{ fontFamily:'var(--font-head)', fontSize:24, fontWeight:400, marginBottom:12 }}>
+                  <h3 style={{ fontFamily:'var(--font-head)', fontSize:24, marginBottom:12 }}>
                     Thank you for reaching out.
                   </h3>
                   <p style={{ color:'var(--text-secondary)', fontSize:15, lineHeight:1.75, maxWidth:340, margin:'0 auto' }}>
@@ -170,7 +166,7 @@ export default function Contact() {
                 </div>
               ) : (
                 <>
-                  <h3 style={{ fontFamily:'var(--font-head)', fontSize:22, fontWeight:400, marginBottom:8 }}>
+                  <h3 style={{ fontFamily:'var(--font-head)', fontSize:22, marginBottom:8 }}>
                     Tell us about your hospital
                   </h3>
                   <p style={{ color:'var(--text-muted)', fontSize:14, marginBottom:28 }}>
@@ -182,7 +178,7 @@ export default function Contact() {
                         <input type="text" placeholder="Dr. Anita Sharma" value={form.name} onChange={e=>update('name',e.target.value)} style={inp(!!errors.name)}/>
                       </Field>
                       <Field label="Organisation *" error={errors.org}>
-                        <input type="text" placeholder="Apollo Hospitals, Hyderabad" value={form.org} onChange={e=>update('org',e.target.value)} style={inp(!!errors.org)}/>
+                        <input type="text" placeholder="City Hospital, Ludhiana" value={form.org} onChange={e=>update('org',e.target.value)} style={inp(!!errors.org)}/>
                       </Field>
                     </Row2>
                     <Row2>
@@ -241,6 +237,10 @@ export default function Contact() {
                     <p style={{ color:'var(--text-muted)', fontSize:12, textAlign:'center' }}>
                       No sales pressure. No spam. Just a conversation.
                     </p>
+                    <p style={{ color:'var(--text-muted)', fontSize:12, textAlign:'center', marginTop:-8 }}>
+                      We use these details only to reply to you. Please don’t send patient information.{' '}
+                      <Link to="/privacy" style={{ color:'var(--accent)', textDecoration:'underline' }}>Privacy notice</Link>
+                    </p>
                   </div>
                 </>
               )}
@@ -254,7 +254,7 @@ export default function Contact() {
         input::placeholder, textarea::placeholder { color: var(--text-muted); }
         input:focus, select:focus, textarea:focus {
           outline: none; border-color: var(--accent) !important;
-          box-shadow: 0 0 0 3px rgba(61,110,145,0.1);
+          box-shadow: 0 0 0 3px rgba(69,123,157,0.3);
         }
         @keyframes spin { to { transform: rotate(360deg); } }
       `}</style>
@@ -290,11 +290,13 @@ function Row2({ children }) {
 }
 
 function Field({ label, error, children }) {
+  const id = useId()
+  const errorId = `${id}-error`
   return (
     <div style={{ display:'flex', flexDirection:'column', gap:6 }}>
-      <label style={{ fontSize:12, fontWeight:600, color:'var(--text-secondary)', letterSpacing:'0.04em' }}>{label}</label>
-      {children}
-      {error && <span style={{ fontSize:11, color:'#ca212f' }}>{error}</span>}
+      <label htmlFor={id} style={{ fontSize:12, fontWeight:600, color:'var(--text-secondary)', letterSpacing:'0.04em' }}>{label}</label>
+      {cloneElement(children, { id, 'aria-invalid': !!error, 'aria-describedby': error ? errorId : undefined })}
+      {error && <span id={errorId} style={{ fontSize:11, color:'#ca212f' }}>{error}</span>}
     </div>
   )
 }

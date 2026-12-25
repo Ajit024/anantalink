@@ -31,13 +31,15 @@ function routeHead(pathname) {
 try {
   const { SiteContent, StaticRouter } = await vite.ssrLoadModule('/src/App.jsx')
 
-  for (const route of Object.keys(SITE_PAGES)) {
+  // '/404' has no page of its own, so it renders the "Page not found" route.
+  for (const route of [...Object.keys(SITE_PAGES), '/404']) {
     const app = React.createElement(StaticRouter, { location: route }, React.createElement(SiteContent))
     const body = renderToString(app)
     const { page, pageSchema, e } = routeHead(route)
     let html = htmlTemplate
       .replace(/<title>[\s\S]*?<\/title>/, `<title>${e(page.title)}</title>`)
       .replace(/<meta name="description"[^>]*\/>/, `<meta name="description" content="${e(page.description)}" />`)
+      .replace(/<meta name="robots"[^>]*\/>/, `<meta name="robots" content="${e(page.robots)}" />`)
       .replace(/<link rel="canonical"[^>]*\/>/, `<link rel="canonical" href="${e(page.url)}" />`)
       .replace(/<meta property="og:title"[^>]*\/>/, `<meta property="og:title" content="${e(page.title)}" />`)
       .replace(/<meta property="og:description"[^>]*\/>/, `<meta property="og:description" content="${e(page.description)}" />`)
@@ -49,7 +51,7 @@ try {
       .replace('</head>', `<script type="application/ld+json">${pageSchema}</script>\n  </head>`)
       .replace('<div id="root"></div>', `<div id="root">${body}</div>`)
 
-    const target = route === '/' ? path.join(outDir, 'index.html') : path.join(outDir, route.slice(1), 'index.html')
+    const target = route === '/' ? path.join(outDir, 'index.html') : route === '/404' ? path.join(outDir, '404.html') : path.join(outDir, route.slice(1), 'index.html')
     await mkdir(path.dirname(target), { recursive: true })
     await writeFile(target, html)
   }

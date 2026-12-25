@@ -19,7 +19,7 @@ export default function RouteMetadata() {
     const page = metadataFor(pathname)
     document.title = page.title
     setMeta('name', 'description', page.description)
-    setMeta('name', 'robots', 'index, follow, max-image-preview:large')
+    setMeta('name', 'robots', page.robots)
     setMeta('property', 'og:title', page.title)
     setMeta('property', 'og:description', page.description)
     setMeta('property', 'og:url', page.url)
